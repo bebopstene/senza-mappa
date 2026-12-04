@@ -18,8 +18,11 @@ Ogni thread parte da qui e lo aggiorna a fine sessione. Regole e stack: `CLAUDE.
 - 04/12: prima bozza HTML in bianco e nero dei flussi v2 (avvio, camminata alla cieca, checkpoint, pitstop, Mi sono perso, chiusura e rivelazione, mappa free/premium). Artifact privato: https://claude.ai/artifact/PFPnfQJBy6cSvFFf9Jrnr9 — copia in project files `wireframe/flussi.html`.
 
 - 04/12 (commenti di Stefano sul canvas): aggiunto lo schermo "Partenza e arrivo" nell'Avvio e l'idea v2 "Indizio AI" (artboard 5b): indizi solo a parole tra il passante e la mappa, −5 contro −15, massimo 3 indizi. Modifiche di Stefano sul canvas: squadra premium oltre 3 persone, checkpoint automatici premium.
+- 04/12: review UX con 24 profili simulati (17 free, 7 premium) sui wireframe: 0 completati senza fatica, 19 con fatica, 5 abbandoni. Doc: https://claude.ai/artifact/3X6bqounb7hYfEKoP1uP22. P0: pitstop in un solo foglio; togliere spot/squadra ("Con chi?", 3 gratis); stati per permesso negato/GPS/offline; chiusura con conferma e riapri 10 s; foglio premium/paywall; riprendi camminata.
 
 ## Domande aperte (dai wireframe)
+- Checkpoint automatici con telefono in tasca: oggi non partono. Notifica che apre l'app, oppure permesso "Sempre" solo premium (in tensione con "niente tracciamento continuo")?
+- Sfida tra squadre premium: disegnarla o toglierla dalla promessa?
 - Arrivo scelto all'avvio: obbligatorio? L'app avvisa all'arrivo?
 - Indizio AI: free o premium (costo per uso)? Verso cosa punta senza arrivo? Offline?
 - Spot/squadra: schermo a sé o interruttore in home?

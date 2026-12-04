@@ -14,7 +14,8 @@ Ogni thread parte da qui e lo aggiorna a fine sessione. Regole e stack: `CLAUDE.
 - Team e classifiche richiedono backend con login (Supabase, Sign in with Apple, cancellazione account in app).
 
 ## Lavoro fatto
-- 04/12: wireframe in bianco e nero dei flussi v2 (avvio, camminata alla cieca, checkpoint, pitstop, Mi sono perso, chiusura e rivelazione, mappa free/premium). Artifact privato: https://claude.ai/artifact/PFPnfQJBy6cSvFFf9Jrnr9 — copia in project files `wireframe/flussi.html`.
+- 04/12: wireframe dei flussi v2 su Claude Design (bianco e nero, un artboard per flusso, griglia e spaziature curate): https://claude.ai/artifact/TQYfZNAuHyx8Ngccwxxtud — versione preferita da Stefano.
+- 04/12: prima bozza HTML in bianco e nero dei flussi v2 (avvio, camminata alla cieca, checkpoint, pitstop, Mi sono perso, chiusura e rivelazione, mappa free/premium). Artifact privato: https://claude.ai/artifact/PFPnfQJBy6cSvFFf9Jrnr9 — copia in project files `wireframe/flussi.html`.
 
 ## Domande aperte (dai wireframe)
 - Spot/squadra: schermo a sé o interruttore in home?

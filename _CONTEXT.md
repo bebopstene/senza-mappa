@@ -17,7 +17,11 @@ Ogni thread parte da qui e lo aggiorna a fine sessione. Regole e stack: `CLAUDE.
 - 04/12: wireframe dei flussi v2 su Claude Design (bianco e nero, un artboard per flusso, griglia e spaziature curate): https://claude.ai/artifact/TQYfZNAuHyx8Ngccwxxtud — versione preferita da Stefano.
 - 04/12: prima bozza HTML in bianco e nero dei flussi v2 (avvio, camminata alla cieca, checkpoint, pitstop, Mi sono perso, chiusura e rivelazione, mappa free/premium). Artifact privato: https://claude.ai/artifact/PFPnfQJBy6cSvFFf9Jrnr9 — copia in project files `wireframe/flussi.html`.
 
+- 04/12 (commenti di Stefano sul canvas): aggiunto lo schermo "Partenza e arrivo" nell'Avvio e l'idea v2 "Indizio AI" (artboard 5b): indizi solo a parole tra il passante e la mappa, −5 contro −15, massimo 3 indizi. Modifiche di Stefano sul canvas: squadra premium oltre 3 persone, checkpoint automatici premium.
+
 ## Domande aperte (dai wireframe)
+- Arrivo scelto all'avvio: obbligatorio? L'app avvisa all'arrivo?
+- Indizio AI: free o premium (costo per uso)? Verso cosa punta senza arrivo? Offline?
 - Spot/squadra: schermo a sé o interruttore in home?
 - Il passante resta in v2 o diventa un tipo di checkpoint?
 - Mappa nella nebbia durante la camminata: free? Fog of war totale = premium?

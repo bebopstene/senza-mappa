@@ -3,6 +3,7 @@
 Ogni thread parte da qui e lo aggiorna a fine sessione. Regole e stack: `CLAUDE.md`. Requisiti v1: `docs/PRD.md`.
 
 ## Stato attuale (07/12/2026)
+- Fase in corso: direzione visiva della v2 (vedi Lavoro fatto 07/12, concept visivo).
 - v1 (PWA + app iOS privata con Capacitor) completa e invariata: ultimi rilasci Live Activity, comandi Siri, import/export camminate.
 - Si progetta la **v2**: app nativa pubblica su App Store (base Capacitor), nuova versione e non aggiornamento della v1.
 
@@ -36,6 +37,15 @@ Ogni thread parte da qui e lo aggiorna a fine sessione. Regole e stack: `CLAUDE.
 - 04/12: review UX con 24 profili simulati (17 free, 7 premium) sui wireframe: 0 completati senza fatica, 19 con fatica, 5 abbandoni. Doc: https://claude.ai/artifact/3X6bqounb7hYfEKoP1uP22. P0: pitstop in un solo foglio; togliere spot/squadra ("Con chi?", 3 gratis); stati per permesso negato/GPS/offline; chiusura con conferma e riapri 10 s; foglio premium/paywall; riprendi camminata.
 
 - 07/12: canvas aggiornato con i P0 e i P1 della review e le decisioni sopra (versione 46): avvio su due righe con stati (posizione negata, foglio premium, riprendi, profilo); Annulla 5 s dopo ogni punto; timbro "+2" o "troppo vicino"; GPS incerto con "Salva e riprova dopo"; sosta in un foglio con categorie aperte; "Sono in difficoltà" e offline in Mi sono perso; chiusura tenendo premuto + "Siete arrivati?" + Riapri 10 s; nuova tavola 8 "Sfida tra squadre (non core)". Poi Stefano ha risposto sulle tavole ai "Da decidere": diventati riquadri "Deciso" (versione 50).
+
+- 07/12: concept visivo v2 (Stefano vuole massimalismo, personaggi, colori super accesi; riferimenti: board Pinterest con Klubi, Suntera, Aptivo, The Townies, tarocchi, avatar con caschi). Doc: https://claude.ai/artifact/1Yb6f2fbPyjv9Nturb3Add — tavole su Claude Design: https://claude.ai/artifact/1wg7jE59vfncmnQfshXfpy. Tre direzioni: A "Arcani di strada" (consigliata: un colore pieno per momento, squadra = banda di 8 arcani-avatar, ogni giro chiuso diventa una carta dei tarocchi da condividere), B "Pop di quartiere" (blob morbidi, angoli grandi), C "Brutal fluo" (v1 con colori fluo, costo minimo). Palette proposta: limone #FFE600, acido #B8F23A, cielo #7FD6FF, rosa #FF7AD9, arancio #FF7A1A, pomodoro #FF3B2F (inchiostro nero); viola #5B2EFF, bosco #1E5B3A (inchiostro crema #FFF4E0). Font: Bricolage Grotesque (titoli e testo) + Space Mono (numeri). Nessuna scelta ancora fatta.
+
+## Domande aperte (dal concept visivo, 07/12)
+- Direzione A, B, C o mix (es. A con forme squadrate della C)?
+- Mascotte/narratore: il cane randagio o la banda intera?
+- La v2 rompe col cemento della v1 o tiene un filo?
+- Illustrazioni: Midjourney, illustratore o mix?
+- Carta del giro: arcano fisso o pescato a caso tra la squadra?
 
 ## Domande aperte (dai wireframe)
 - Prezzo del premium e prova gratis.

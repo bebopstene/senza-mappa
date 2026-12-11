@@ -18,6 +18,9 @@ Vite + React 18 + TypeScript, Tailwind v4 (token in `src/index.css`), Dexie (`sr
 - **Archivio (R13)**: versione locale sul telefono. Bangla e bagni stanno nella sezione **I POSTI** (`src/screens/Posti.tsx`): bangla visti e "da provare", bagni gratis o a pagamento, aggiungibili anche senza camminata.
 - **Soste bagno**: tappa `bagno` durante la camminata, con posto riconosciuto entro 40 m come i bangla. Non dà punti.
 
+## App v2 (SwiftUI)
+`ios-v2/` è la v2 nativa in SwiftUI, separata da questa PWA: istruzioni e struttura in `ios-v2/README.md`. Stato e decisioni in `_CONTEXT.md`.
+
 ## Comandi
 - `npm run dev` — sviluppo (la funzione `/api/route` gira solo su Vercel o con `vercel dev`)
 - `npm test` — test unitari (vitest + fake-indexeddb)

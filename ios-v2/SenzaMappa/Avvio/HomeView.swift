@@ -5,10 +5,11 @@ import UIKit
 struct HomeView: View {
     var nuovoGiro: () -> Void
     var riprendi: (UUID) -> Void
+    var apri: (UUID) -> Void
 
     @Query(sort: \Camminata.iniziata, order: .reverse) private var camminate: [Camminata]
     @State private var profilo = false
-    @State private var presto: Presto?
+    @State private var foglio: FoglioHome?
 
     private var aperta: Camminata? { camminate.first(where: \.aperta) }
     private var chiuse: [Camminata] { Array(camminate.filter { !$0.aperta }.prefix(2)) }
@@ -54,7 +55,12 @@ struct HomeView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.top, 4)
                 ForEach(chiuse) { c in
-                    Biglietto(sinistra: c.nome, destra: c.iniziata.formatted(.dateTime.day().month(.abbreviated)), buchi: Palette.lilla)
+                    Button { apri(c.id) } label: {
+                        Biglietto(sinistra: c.nome,
+                                  destra: "\(Punteggio.calcola(c).totale) punti",
+                                  buchi: Palette.lilla)
+                    }
+                    .buttonStyle(.plain)
                 }
             } else {
                 Paragrafo("Il primo giro è il più difficile. Poi diventa un vizio.", size: 16, align: .center)
@@ -63,17 +69,25 @@ struct HomeView: View {
 
             Spacer(minLength: 0)
             HStack(spacing: 8) {
-                Button("I posti") { presto = Presto(nome: "I posti") }
+                Button("I posti") { foglio = .posti }
                     .buttonStyle(PillStyle(fullWidth: true))
-                Button("Archivio") { presto = Presto(nome: "Archivio") }
+                Button("Archivio") { foglio = .archivio }
                     .buttonStyle(PillStyle(fullWidth: true))
-                Button("Premium") { presto = Presto(nome: "Premium") }
+                Button("Premium") { foglio = .premium }
                     .buttonStyle(PillStyle(fill: Palette.rosa, fullWidth: true))
             }
         }
         .sheet(isPresented: $profilo) { ProfiloSheet() }
-        .sheet(item: $presto) { p in
-            PrestoSheet(nome: p.nome)
+        .sheet(item: $foglio) { f in
+            switch f {
+            case .posti: PostiSheet()
+            case .archivio:
+                ArchivioSheet(apri: { id in
+                    foglio = nil
+                    apri(id)
+                })
+            case .premium: PremiumSheet()
+            }
         }
     }
 
@@ -83,9 +97,9 @@ struct HomeView: View {
     }
 }
 
-struct Presto: Identifiable {
-    let nome: String
-    var id: String { nome }
+enum FoglioHome: String, Identifiable {
+    case posti, archivio, premium
+    var id: String { rawValue }
 }
 
 /// Card a biglietto con i due buchi laterali (Ultime camminate).
@@ -105,25 +119,6 @@ struct Biglietto: View {
         .background(RoundedRectangle(cornerRadius: 22).fill(Palette.crema))
         .overlay(alignment: .leading) { Circle().fill(buchi).frame(width: 18).offset(x: -9) }
         .overlay(alignment: .trailing) { Circle().fill(buchi).frame(width: 18).offset(x: 9) }
-    }
-}
-
-struct PrestoSheet: View {
-    let nome: String
-    @Environment(\.dismiss) private var dismiss
-
-    var body: some View {
-        Screen(bg: Palette.senape, grain: true) {
-            Spacer()
-            Arcano.passante(corpo: Palette.corallo).frame(width: 160)
-            Titolo("\(nome)\narriva presto", size: 40, align: .center)
-            Paragrafo("Questa parte non è ancora costruita. Intanto, cammina.", size: 18, align: .center)
-            Spacer()
-            Button("Ok") { dismiss() }
-                .buttonStyle(BigButtonStyle())
-        }
-        .presentationDetents([.medium])
-        .presentationCornerRadius(32)
     }
 }
 

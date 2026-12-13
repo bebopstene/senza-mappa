@@ -96,9 +96,10 @@ struct NuovoGiroFlow: View {
             promemoriaMinuti: bozza.promemoriaMinuti
         )
         db.insert(c)
-        let p0 = Punto(ordine: 0, tipo: "partenza",
+        let p0 = Punto(ordine: 0, tipo: .partenza,
                        lat: loc?.coordinate.latitude, lon: loc?.coordinate.longitude,
                        precisione: loc?.horizontalAccuracy)
+        p0.inSospeso = loc == nil && posizione.autorizzata
         db.insert(p0)
         p0.camminata = c
         do {
@@ -110,6 +111,14 @@ struct NuovoGiroFlow: View {
         UINotificationFeedbackGenerator().notificationOccurred(.success)
         creata = c
         vai(.partiti)
+
+        // dopo il salvataggio: promemoria e coordinate dell'arrivo (servono alla chiusura)
+        await Promemoria.programma(per: c)
+        if let dove = await Mappe.cerca(bozza.arrivo, vicino: loc) {
+            c.arrivoLat = dove.latitude
+            c.arrivoLon = dove.longitude
+            try? db.save()
+        }
     }
 }
 
@@ -124,6 +133,7 @@ struct ConChiView: View {
     @State private var nuovoNome = ""
     @State private var chiediNome = false
     @State private var premium = false
+    @AppStorage(Premium.chiave) private var isPremium = false
 
     private let colori: [(Color, Arcano.Cappello)] = [
         (Palette.senape, .berretto), (Palette.lilla, .fascia), (Palette.acido, .bombetta),
@@ -150,7 +160,7 @@ struct ConChiView: View {
                         .buttonStyle(.plain)
                         .accessibilityLabel("\(nome), tocca per togliere")
                     }
-                    if bozza.amici.count < BozzaGiro.amiciGratis {
+                    if isPremium || bozza.amici.count < BozzaGiro.amiciGratis {
                         Button { chiediNome = true } label: {
                             VStack(spacing: 4) {
                                 Text("+")
@@ -167,9 +177,10 @@ struct ConChiView: View {
                 }
                 .transition(.opacity.combined(with: .move(edge: .top)))
 
-                Paragrafo("\(bozza.amici.count) su \(BozzaGiro.amiciGratis) gratis", weight: .extrabold)
+                Paragrafo(isPremium ? "\(bozza.amici.count) amici · premium, senza limiti"
+                                    : "\(bozza.amici.count) su \(BozzaGiro.amiciGratis) gratis", weight: .extrabold)
 
-                Button { premium = true } label: {
+                if !isPremium { Button { premium = true } label: {
                     HStack(spacing: 10) {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Dalla 4ª persona").font(Rubik.extrabold.size(18))
@@ -183,7 +194,7 @@ struct ConChiView: View {
                     .overlay(RoundedRectangle(cornerRadius: 24).strokeBorder(Palette.inchiostro, style: StrokeStyle(lineWidth: 3, dash: [8, 6])))
                     .contentShape(Rectangle())
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(.plain) }
             } else {
                 Arcano.viandante(corpo: Palette.senape)
                     .frame(width: 180)
@@ -213,7 +224,7 @@ struct ConChiView: View {
             }
             Button("Annulla", role: .cancel) { nuovoNome = "" }
         }
-        .sheet(isPresented: $premium) { PrestoSheet(nome: "Premium") }
+        .sheet(isPresented: $premium) { PremiumSheet() }
     }
 }
 
@@ -328,6 +339,7 @@ struct CheckpointView: View {
     var indietro: () -> Void
     var avanti: () -> Void
     @State private var premium = false
+    @AppStorage(Premium.chiave) private var isPremium = false
 
     var body: some View {
         Screen(bg: Palette.verde, ink: Palette.crema, spacing: 12) {
@@ -371,20 +383,28 @@ struct CheckpointView: View {
             .background(RoundedRectangle(cornerRadius: 26).fill(bozza.modoCheckpoint == "promemoria" ? Palette.acido : Palette.crema))
             .overlay(RoundedRectangle(cornerRadius: 26).strokeBorder(Palette.inchiostro, lineWidth: bozza.modoCheckpoint == "promemoria" ? 4 : 0))
 
-            Button { premium = true } label: {
+            Button {
+                if isPremium { scegli("automatici") } else { premium = true }
+            } label: {
                 HStack(spacing: 8) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Automatici").font(Rubik.extrabold.size(20))
-                        Text("Notifica, o posizione “Sempre”").font(Rubik.medium.size(15))
+                        Text(isPremium ? "Una notifica: la tocchi e il punto si segna" : "Notifica da toccare · premium")
+                            .font(Rubik.medium.size(15))
                     }
                     Spacer()
-                    Stella(text: "Pro", fill: Palette.rosa, size: 58, fontSize: 15, angle: 12)
+                    if isPremium {
+                        Pallino(pieno: bozza.modoCheckpoint == "automatici")
+                    } else {
+                        Stella(text: "Pro", fill: Palette.rosa, size: 58, fontSize: 15, angle: 12)
+                    }
                 }
                 .padding(.vertical, 12)
                 .padding(.leading, 18)
                 .padding(.trailing, 14)
                 .foregroundStyle(Palette.inchiostro)
-                .background(RoundedRectangle(cornerRadius: 26).fill(Palette.lilla))
+                .background(RoundedRectangle(cornerRadius: 26).fill(bozza.modoCheckpoint == "automatici" ? Palette.acido : Palette.lilla))
+                .overlay(RoundedRectangle(cornerRadius: 26).strokeBorder(Palette.inchiostro, lineWidth: bozza.modoCheckpoint == "automatici" ? 4 : 0))
             }
             .buttonStyle(.plain)
 
@@ -392,7 +412,7 @@ struct CheckpointView: View {
             Button("Avanti", action: avanti)
                 .buttonStyle(BigButtonStyle(fill: Palette.crema, ink: Palette.inchiostro))
         }
-        .sheet(isPresented: $premium) { PrestoSheet(nome: "Premium") }
+        .sheet(isPresented: $premium) { PremiumSheet() }
     }
 
     private func scegli(_ m: String) {

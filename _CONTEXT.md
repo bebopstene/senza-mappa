@@ -2,9 +2,10 @@
 
 Ogni thread parte da qui e lo aggiorna a fine sessione. Regole e stack: `CLAUDE.md`. Requisiti v1: `docs/PRD.md`.
 
-## Stato attuale (11/12/2026)
-- Fase in corso: **codice della v2 come app iPhone nativa in SwiftUI** (cartella `ios-v2/`, istruzioni in `ios-v2/README.md`). Fatti Onboarding e Flusso Avvio; la camminata è una schermata provvisoria.
-- Prossimo passo: Stefano la prova sul suo iPhone dal Mac (Xcode, ▶︎), poi TestFlight se ha l'Apple Developer Program.
+## Stato attuale (13/12/2026)
+- Fase in corso: **codice della v2 come app iPhone nativa in SwiftUI** (cartella `ios-v2/`, istruzioni in `ios-v2/README.md`). Tutti i flussi principali sono in codice: onboarding, avvio, camminata alla cieca, checkpoint, sosta, passante, Mi sono perso (mappa 30 s, indizi, difficoltà), nebbia, chiusura, rivelazione con carta e premiazione, archivio, I Posti, foglio premium.
+- Handoff per flusso e piano di QA unico: `ios-v2/docs/handoff/README.md`. Stefano fa una sola review e QA sul telefono.
+- Prossimo passo: QA di Stefano sul suo iPhone (signing sistemato il 13/12 scegliendo il Team in Xcode), poi TestFlight.
 - v1 (PWA + app iOS privata con Capacitor) completa e invariata: ultimi rilasci Live Activity, comandi Siri, import/export camminate.
 - Si progetta la **v2**: app nativa pubblica su App Store, nuova versione e non aggiornamento della v1. **Stack scelto da Stefano l'11/12: SwiftUI nativo** (non più base Capacitor). Bundle ID `it.senzamappa.v2`, iOS 17+, SwiftData, nessuna dipendenza.
 
@@ -46,9 +47,21 @@ Ogni thread parte da qui e lo aggiorna a fine sessione. Regole e stack: `CLAUDE.
 
 - 11/12: avviata l'app v2 in **SwiftUI** (`ios-v2/`). Stefano ha scelto SwiftUI nativo contro la raccomandazione React + Capacitor. Progetto Xcode scritto a mano (cartella sincronizzata, Xcode 16+), mai compilato qui (niente Mac nel cloud): il primo build sul Mac potrebbe chiedere piccole correzioni. Dentro: tema (palette calda, Rubik statico incluso, pillole, grana), personaggi-blob disegnati in codice dagli SVG delle tavole, Onboarding (benvenuto, 3 slide con swipe, login di prova con spunta 18+ obbligatoria), Avvio (home con giro aperto e ultime camminate, con chi vai con 3 amici gratis, percorso con arrivo obbligatorio, checkpoint a mano/promemoria e automatici premium, permesso posizione con stato negato, Partiti! che salva il punto 0 prima di mostrarsi), camminata provvisoria (checkpoint a mano, chiusura tenendo premuto 3 s). Icona provvisoria: il Viandante bendato su senape.
 
+- 13/12: costruiti in SwiftUI i flussi 2–7 con il ciclo codice → review → correzione → handoff (un documento per flusso in `ios-v2/docs/handoff/`). Punteggio ricalcolato da `Model/Punteggio.swift` (checkpoint +2, sosta +5, 3 punti/km, perso −15, indizio −5, passante 0, regola dei 200 m, precisione ≤ 50 m). Ogni punto si salva prima del timbro a schermo; "Annulla" 5 s. Punti senza GPS restano in sospeso e si riprovano quando l'app torna in primo piano.
+
+## Decisioni prese da Claude il 13/12 (da confermare in review)
+- Sosta vale +5 (come il bangla della v1); niente birre né contatori.
+- Niente permesso posizione "Sempre": gli automatici premium sono notifiche ripetute da toccare.
+- Indizi a regole, senza AI (distanza, direzione relativa, un posto vicino all'arrivo).
+- Percorsi con Apple Maps (MKDirections a piedi) al posto di ORS/OSRM; niente link condivisibile per ora, si condivide l'immagine della carta.
+- Carta del giro: arcano pescato in modo stabile dal giro (non fisso).
+- Premium senza StoreKit: interruttore "Prova premium" nel foglio premium.
+- Nebbia: quadrati fissi da 50 m su mappa satellitare, solo trascinamento.
+
 ## Domande aperte (app v2, 11/12)
 - Login vero (Sign in with Apple, Google, mail): serve il backend (Supabase) e l'Apple Developer Program.
-- Flusso camminata, sosta, Mi sono perso e chiusura: da disegnare prima di codificarli.
+- Pagamenti premium con StoreKit e prezzo.
+- Sfida tra squadre e classifiche: servono backend e login.
 - Amici gratis: il codice ne permette 3 oltre a chi usa l'app ("2 su 3 gratis" come nelle tavole); da confermare se "3" conta anche te.
 
 ## Domande aperte (dal concept visivo, 07/12)

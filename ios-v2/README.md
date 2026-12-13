@@ -6,13 +6,18 @@ App nuova e separata dalla v1 (che resta la PWA + Capacitor in `ios/`). Bundle I
 
 - **Onboarding**: benvenuto, 3 slide (niente mappa, segna i punti, scopri il giro), login con spunta 18+.
 - **Avvio**: home, con chi vai (fino a 3 amici gratis), percorso (partenza, tappe facoltative, arrivo obbligatorio), checkpoint (a mano o promemoria; automatici = premium), permesso posizione, "Partiti!".
-- **Camminata provvisoria**: timer, checkpoint a mano, chiusura tenendo premuto 3 s. Il flusso vero va ancora disegnato.
+- **Camminata alla cieca**: checkpoint (con regola dei 200 m, precisione, riprova e punti in sospeso), sosta (categoria, posto riconosciuto, voto, foto), passante, menu (modalità checkpoint, schermo acceso, annulla ultimo, regole, squadra), nebbia (premium).
+- **Mi sono perso**: chiedi a un passante, mappa 30 s tenendo premuto (−15), indizi a regole (−5, max 3), difficoltà vera (condividi posizione, 112).
+- **Chiusura**: tieni premuto 3 s, "siete arrivati?", Riapri per 10 s.
+- **Rivelazione**: mappa col percorso fatto e quello ottimale, riepilogo punti, carta dei tarocchi condivisibile, premiazione del momento migliore.
+- **Home**: archivio camminate, I Posti (visti e da provare), foglio premium con interruttore "Prova premium".
 
 Da sapere:
 - Il login è **di prova**: salva solo il metodo scelto sul telefono. Apple, Google e mail veri arrivano con il backend.
+- Premium non si paga ancora: l'interruttore "Prova premium" sblocca tutto per i test.
 - I personaggi sono gli abbozzi vettoriali delle tavole, da sostituire con le illustrazioni vere.
-- I Posti, Archivio e Premium aprono un foglio "arriva presto".
 - Profilo (in alto a destra nella home) → "Esci e rifai l'onboarding" per riprovare il giro dall'inizio.
+- Cosa è stato deciso flusso per flusso e la lista di QA: `docs/handoff/README.md`.
 
 ## Struttura
 
@@ -23,8 +28,8 @@ ios-v2/
   SenzaMappa/
     SenzaMappaApp.swift   ingresso e smistamento tra onboarding, home, nuovo giro, camminata
     Theme/                colori, Rubik, pulsanti a pillola, personaggi (Arcano), stelle e adesivi
-    Model/                SwiftData (Camminata, Punto) e lettura singola della posizione
-    Onboarding/  Avvio/  Walk/
+    Model/                SwiftData (Camminata, Punto, Posto), punteggio, posizione, mappe, notifiche
+    Onboarding/  Avvio/  Walk/  Rivela/
     Fonts/                Rubik statico (OFL)
 ```
 

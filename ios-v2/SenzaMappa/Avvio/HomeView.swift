@@ -45,7 +45,7 @@ struct HomeView: View {
                 Stella(text: "Niente\nmappe", fill: Palette.acido, size: 104, angle: -12)
                     .offset(x: -10)
             }
-            .frame(height: aperta == nil ? 250 : 200)
+            .frame(height: aperta == nil ? 210 : 160)
 
             Button("Parti", action: nuovoGiro)
                 .buttonStyle(BigButtonStyle(height: 76, fontSize: 30))
@@ -68,9 +68,13 @@ struct HomeView: View {
             }
 
             Spacer(minLength: 0)
+            // le tre collezioni: tarocchi, posti, foto
+            HStack(spacing: 10) {
+                Tessera(titolo: "Tarocchi", simbolo: "rectangle.portrait.on.rectangle.portrait.fill", fill: Palette.senape) { foglio = .tarocchi }
+                Tessera(titolo: "Posti", simbolo: "mappin.and.ellipse", fill: Palette.acido) { foglio = .posti }
+                Tessera(titolo: "Foto", simbolo: "camera.fill", fill: Palette.corallo) { foglio = .foto }
+            }
             HStack(spacing: 8) {
-                Button("I posti") { foglio = .posti }
-                    .buttonStyle(PillStyle(fullWidth: true))
                 Button("Archivio") { foglio = .archivio }
                     .buttonStyle(PillStyle(fullWidth: true))
                 Button("Premium") { foglio = .premium }
@@ -87,6 +91,8 @@ struct HomeView: View {
                     apri(id)
                 })
             case .premium: PremiumSheet()
+            case .tarocchi: TarocchiSheet()
+            case .foto: FotoSheet()
             }
         }
     }
@@ -98,8 +104,31 @@ struct HomeView: View {
 }
 
 enum FoglioHome: String, Identifiable {
-    case posti, archivio, premium
+    case posti, archivio, premium, tarocchi, foto
     var id: String { rawValue }
+}
+
+/// Tessera quadrata della home per le collezioni.
+struct Tessera: View {
+    let titolo: String
+    let simbolo: String
+    let fill: Color
+    var azione: () -> Void
+
+    var body: some View {
+        Button(action: azione) {
+            VStack(spacing: 6) {
+                Image(systemName: simbolo).font(.system(size: 24, weight: .bold))
+                Text(titolo).font(Rubik.extrabold.size(16))
+            }
+            .foregroundStyle(Palette.inchiostro)
+            .frame(maxWidth: .infinity, minHeight: 78)
+            .background(RoundedRectangle(cornerRadius: 24).fill(fill))
+            .overlay(RoundedRectangle(cornerRadius: 24).strokeBorder(Palette.inchiostro, lineWidth: 3))
+            .contentShape(RoundedRectangle(cornerRadius: 24))
+        }
+        .buttonStyle(.plain)
+    }
 }
 
 /// Card a biglietto con i due buchi laterali (Ultime camminate).

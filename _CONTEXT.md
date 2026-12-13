@@ -5,6 +5,7 @@ Ogni thread parte da qui e lo aggiorna a fine sessione. Regole e stack: `CLAUDE.
 ## Stato attuale (13/12/2026)
 - Fase in corso: **codice della v2 come app iPhone nativa in SwiftUI** (cartella `ios-v2/`, istruzioni in `ios-v2/README.md`). Tutti i flussi principali sono in codice: onboarding, avvio, camminata alla cieca, checkpoint, sosta, passante, Mi sono perso (mappa 30 s, indizi, difficoltà), nebbia, chiusura, rivelazione con carta e premiazione, archivio, I Posti, foglio premium.
 - Handoff per flusso e piano di QA unico: `ios-v2/docs/handoff/README.md`. Stefano fa una sola review e QA sul telefono.
+- Build sul Mac di Stefano al 13/12 (commit 4dd45fe): passa senza errori né warning.
 - Prossimo passo: QA di Stefano sul suo iPhone (signing sistemato il 13/12 scegliendo il Team in Xcode), poi TestFlight.
 - v1 (PWA + app iOS privata con Capacitor) completa e invariata: ultimi rilasci Live Activity, comandi Siri, import/export camminate.
 - Si progetta la **v2**: app nativa pubblica su App Store, nuova versione e non aggiornamento della v1. **Stack scelto da Stefano l'11/12: SwiftUI nativo** (non più base Capacitor). Bundle ID `it.senzamappa.v2`, iOS 17+, SwiftData, nessuna dipendenza.

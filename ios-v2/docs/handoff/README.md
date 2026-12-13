@@ -23,4 +23,4 @@ Le checklist di QA di ogni flusso sono in fondo ai singoli documenti.
 
 ## Stato della compilazione
 
-Il codice è scritto nel cloud, dove non c'è Xcode. La build di controllo si fa sul tuo Mac: l'esito è in fondo a `_CONTEXT.md` e nella PR.
+13/12: build di controllo sul Mac di Stefano (Xcode 27.2, iPhone, senza firma) al commit 4dd45fe: BUILD SUCCEEDED al primo colpo, zero errori e zero warning nel codice Swift.

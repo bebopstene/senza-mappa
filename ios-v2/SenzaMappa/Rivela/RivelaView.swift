@@ -291,10 +291,10 @@ struct MappaGiro: View {
                 Annotation("", coordinate: CLLocationCoordinate2D(latitude: p.lat!, longitude: p.lon!), anchor: .center) {
                     Segnaposto(punto: p, numero: numeri[p.id])
                 }
+                .annotationTitles(.hidden)
             }
         }
         .mapStyle(.standard(elevation: .flat, emphasis: .muted, pointsOfInterest: .excludingAll, showsTraffic: false))
-        .annotationTitles(.hidden)
     }
 }
 

@@ -11,6 +11,7 @@ Un documento per flusso, scritti alla fine di ogni ciclo **codice → review →
 | 5 | Mi sono perso, sono in difficoltà, indizio, nebbia | [05-perso.md](05-perso.md) | `Walk/PersoFlow.swift`, `Walk/Indizio.swift` |
 | 6 | Chiusura e rivelazione, carta, premiazione | [06-chiusura.md](06-chiusura.md) | `Walk/ChiusuraFlow.swift`, `Rivela/` |
 | 7 | Free e premium, archivio, posti | [07-premium.md](07-premium.md) | `Avvio/PremiumSheet.swift`, `Avvio/ArchivioPosti.swift` |
+| 8 | Correzioni dal primo QA (13/12) | [08-qa-13-12.md](08-qa-13-12.md) | vari |
 
 ## Come fare il QA in un colpo solo
 

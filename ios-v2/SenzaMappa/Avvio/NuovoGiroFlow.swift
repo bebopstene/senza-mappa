@@ -571,7 +571,7 @@ struct Cronometro: View {
     var size: CGFloat = 28
 
     var body: some View {
-        TimelineView(.periodic(from: .now, by: 1)) { ctx in
+        TimelineView(.periodic(from: da, by: 1)) { ctx in
             let s = max(0, Int(ctx.date.timeIntervalSince(da)))
             Text(String(format: "%d:%02d:%02d", s / 3600, (s / 60) % 60, s % 60))
                 .font(Rubik.black.size(size))

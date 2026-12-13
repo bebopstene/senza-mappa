@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 // Direzione visiva v2 "Arcani di strada": colori pieni, tutto tondo, font unico Rubik.
 // Valori presi dalle tavole approvate (pagine Onboarding e Flusso Avvio).
@@ -205,23 +206,22 @@ struct Segmented<T: Hashable>: View {
 // MARK: - Sfondo e schermo
 
 /// Grana della carta: puntini fitti come nelle tavole.
+/// Un solo tassello 6×6 disegnato una volta e ripetuto: prima erano ~11.000 puntini ridisegnati
+/// a ogni transizione, ed era la causa principale degli scatti.
 struct Grain: View {
-    var body: some View {
-        Canvas { ctx, size in
-            let step: CGFloat = 6
-            var y: CGFloat = 0
-            while y < size.height {
-                var x: CGFloat = 0
-                while x < size.width {
-                    ctx.fill(Path(ellipseIn: CGRect(x: x, y: y, width: 1.6, height: 1.6)),
-                             with: .color(Palette.inchiostro.opacity(0.08)))
-                    x += step
-                }
-                y += step
-            }
+    private static let tassello: UIImage = {
+        let lato: CGFloat = 6
+        return UIGraphicsImageRenderer(size: CGSize(width: lato, height: lato)).image { ctx in
+            UIColor(Palette.inchiostro.opacity(0.08)).setFill()
+            ctx.cgContext.fillEllipse(in: CGRect(x: 0, y: 0, width: 1.6, height: 1.6))
         }
-        .allowsHitTesting(false)
-        .accessibilityHidden(true)
+    }()
+
+    var body: some View {
+        Image(uiImage: Self.tassello)
+            .resizable(resizingMode: .tile)
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
     }
 }
 

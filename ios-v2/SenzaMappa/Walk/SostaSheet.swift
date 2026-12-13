@@ -19,6 +19,8 @@ struct SostaSheet: View {
     @State private var nome = ""
     @State private var voto: Int?
     @State private var foto: Data?
+    /// Anteprima già decodificata: non si ridecodifica il JPEG a ogni aggiornamento della vista.
+    @State private var anteprima: UIImage?
     @State private var loc: CLLocation?
     @State private var cercando = true
     @State private var vicini: [String] = []
@@ -68,18 +70,14 @@ struct SostaSheet: View {
 
                 nomePosto
 
-                Occhiello("Voto · facoltativo")
-                HStack(spacing: 8) {
-                    ForEach(1...5, id: \.self) { n in
-                        Button("\(n)") {
-                            voto = voto == n ? nil : n
-                            UISelectionFeedbackGenerator().selectionChanged()
-                        }
-                        .buttonStyle(PillStyle(fill: (voto ?? 0) >= n ? Palette.senape : .white, fullWidth: true))
-                        .accessibilityLabel("Voto \(n) su 5")
-                        .accessibilityAddTraits(voto == n ? .isSelected : [])
-                    }
+                HStack {
+                    Occhiello("Voto · facoltativo")
+                    Spacer()
+                    Text(voto.map { "\($0) su 5" } ?? "Tocca un numero")
+                        .font(Rubik.bold.size(15))
+                        .opacity(voto == nil ? 0.55 : 1)
                 }
+                VotoSosta(voto: $voto)
 
                 fotoBlocco
 
@@ -110,14 +108,20 @@ struct SostaSheet: View {
         .onChange(of: galleria) { _, item in
             Task {
                 if let data = try? await item?.loadTransferable(type: Data.self) {
-                    foto = Foto.comprimi(data)
+                    // fuori dal thread principale: ridurre una foto da 12 MP faceva scattare l'interfaccia
+                    let piccola = await Task.detached(priority: .userInitiated) { Foto.comprimi(data) }.value
+                    imposta(piccola)
                 }
             }
         }
         .fullScreenCover(isPresented: $fotocamera) {
             Fotocamera { img in
-                foto = img.flatMap { Foto.comprimi($0) }
                 fotocamera = false
+                guard let img else { return }
+                Task {
+                    let piccola = await Task.detached(priority: .userInitiated) { Foto.comprimi(img) }.value
+                    imposta(piccola)
+                }
             }
             .ignoresSafeArea()
         }
@@ -175,7 +179,7 @@ struct SostaSheet: View {
     private var fotoBlocco: some View {
         VStack(alignment: .leading, spacing: 10) {
             Occhiello("Una foto? · facoltativa")
-            if let foto, let img = UIImage(data: foto) {
+            if foto != nil, let img = anteprima {
                 ZStack(alignment: .topTrailing) {
                     Image(uiImage: img)
                         .resizable()
@@ -226,7 +230,7 @@ struct SostaSheet: View {
         if let g = Posti.giaVisto(lat: l.coordinate.latitude, lon: l.coordinate.longitude, db: db) {
             giaVisto = g
             if nome.isEmpty { nome = g.nome }
-            if let c = CategoriaSosta(rawValue: g.categoria) { categoria = c }
+            if let c = CategoriaSosta(salvata: g.categoria) { categoria = c }
         }
         if rete.online {
             vicini = await Mappe.postiVicini(l)
@@ -276,6 +280,13 @@ struct SostaSheet: View {
 
 // MARK: - Foto
 
+extension SostaSheet {
+    fileprivate func imposta(_ dati: Data?) {
+        foto = dati
+        anteprima = dati.flatMap { UIImage(data: $0) }
+    }
+}
+
 enum Foto {
     /// JPEG al 70%, lato lungo massimo 1600 px: abbastanza per la carta del giro.
     static func comprimi(_ data: Data) -> Data? {
@@ -322,6 +333,40 @@ struct Fotocamera: UIViewControllerRepresentable {
 
         func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
             fine(nil)
+        }
+    }
+}
+
+
+/// Voto 1–5 a cerchi grandi. Tocca di nuovo lo stesso numero per togliere il voto.
+/// Pulsanti a stile semplice con area di tocco esplicita: il voto deve rispondere al primo tocco.
+struct VotoSosta: View {
+    @Binding var voto: Int?
+
+    var body: some View {
+        HStack(spacing: 0) {
+            ForEach(1...5, id: \.self) { n in
+                let acceso = (voto ?? 0) >= n
+                Button {
+                    withAnimation(.spring(response: 0.25, dampingFraction: 0.6)) {
+                        voto = voto == n ? nil : n
+                    }
+                    UISelectionFeedbackGenerator().selectionChanged()
+                } label: {
+                    Text("\(n)")
+                        .font(Rubik.black.size(22))
+                        .foregroundStyle(Palette.inchiostro)
+                        .frame(width: 54, height: 54)
+                        .background(Circle().fill(acceso ? Palette.senape : .white))
+                        .overlay(Circle().strokeBorder(Palette.inchiostro, lineWidth: acceso ? 3 : 2))
+                        .scaleEffect(voto == n ? 1.1 : 1)
+                        .frame(maxWidth: .infinity, minHeight: 60)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Voto \(n) su 5")
+                .accessibilityAddTraits(voto == n ? .isSelected : [])
+            }
         }
     }
 }

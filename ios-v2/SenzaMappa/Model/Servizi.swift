@@ -12,7 +12,10 @@ final class Rete: ObservableObject {
     init() {
         monitor.pathUpdateHandler = { [weak self] path in
             let ok = path.status == .satisfied
-            Task { @MainActor in self?.online = ok }
+            Task { @MainActor in
+                // pubblica solo i cambi veri: ogni aggiornamento ridisegnava le schermate che ascoltano la rete
+                if self?.online != ok { self?.online = ok }
+            }
         }
         monitor.start(queue: DispatchQueue(label: "rete"))
     }

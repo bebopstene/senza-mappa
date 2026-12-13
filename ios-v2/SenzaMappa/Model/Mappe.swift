@@ -49,7 +49,10 @@ enum Mappe {
         return linea
     }
 
-    private static func tratto(da a: CLLocationCoordinate2D, a b: CLLocationCoordinate2D) async -> [CLLocationCoordinate2D] {
+    /// Un tratto a piedi con MKDirections. Con `piuCorto` chiede anche le alternative e tiene la più corta.
+    /// Se Apple Maps non risponde (due tentativi), il tratto resta dritto.
+    private static func tratto(da a: CLLocationCoordinate2D, a b: CLLocationCoordinate2D,
+                               piuCorto: Bool = false) async -> [CLLocationCoordinate2D] {
         // tratti cortissimi: inutile chiedere il percorso
         if CLLocation(latitude: a.latitude, longitude: a.longitude)
             .distance(from: CLLocation(latitude: b.latitude, longitude: b.longitude)) < 40 {
@@ -59,7 +62,13 @@ enum Mappe {
         req.source = MKMapItem(placemark: MKPlacemark(coordinate: a))
         req.destination = MKMapItem(placemark: MKPlacemark(coordinate: b))
         req.transportType = .walking
-        guard let route = try? await MKDirections(request: req).calculate().routes.first else { return [a, b] }
+        req.requestsAlternateRoutes = piuCorto
+        var trovate: [MKRoute] = []
+        for tentativo in 0..<2 where trovate.isEmpty {
+            if tentativo > 0 { try? await Task.sleep(for: .seconds(1)) }
+            trovate = (try? await MKDirections(request: req).calculate().routes) ?? []
+        }
+        guard let route = trovate.min(by: { $0.distance < $1.distance }) else { return [a, b] }
         let poly = route.polyline
         var coords = [CLLocationCoordinate2D](repeating: kCLLocationCoordinate2DInvalid, count: poly.pointCount)
         poly.getCoordinates(&coords, range: NSRange(location: 0, length: poly.pointCount))
@@ -87,8 +96,10 @@ enum Mappe {
         let fatto = await percorsoAPiedi(tappe)
         c.percorsoCoordinate = piatta(fatto)
         c.percorsoMetri = Geo.lunghezza(c.percorsoCoordinate)
-        if let la = c.arrivoLat, let lo = c.arrivoLon {
-            let ottimale = await percorsoAPiedi([tappe[0], CLLocationCoordinate2D(latitude: la, longitude: lo)])
+        // Percorso ottimale: la strada a piedi più corta da A (partenza) a B (dove avete chiuso),
+        // come la calcola Apple Maps. Niente tappe in mezzo.
+        if let a = tappe.first, let b = tappe.last {
+            let ottimale = await tratto(da: a, a: b, piuCorto: true)
             c.ottimaleCoordinate = piatta(ottimale)
             c.ottimaleMetri = Geo.lunghezza(c.ottimaleCoordinate)
         }

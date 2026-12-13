@@ -50,6 +50,8 @@ Ogni thread parte da qui e lo aggiorna a fine sessione. Regole e stack: `CLAUDE.
 
 - 13/12: costruiti in SwiftUI i flussi 2–7 con il ciclo codice → review → correzione → handoff (un documento per flusso in `ios-v2/docs/handoff/`). Punteggio ricalcolato da `Model/Punteggio.swift` (checkpoint +2, sosta +5, 3 punti/km, perso −15, indizio −5, passante 0, regola dei 200 m, precisione ≤ 50 m). Ogni punto si salva prima del timbro a schermo; "Annulla" 5 s. Punti senza GPS restano in sospeso e si riprovano quando l'app torna in primo piano.
 
+- 13/12 pomeriggio: primo QA di Stefano sul telefono. Corretti: mappa finale in stile gioco come la v1; chiusura senza attese (solo pressione lunga 3 s, niente "Siete arrivati?" né Riapri); voto della sosta rifatto; "Minimarket" → "Market"; scatti (grana disegnata a puntini, foto ridotta sul thread principale, rete che ridisegnava); percorso ottimale ora da partenza al punto di chiusura con MKDirections a piedi (prima verso l'arrivo cercato per nome). Dettagli: `ios-v2/docs/handoff/08-qa-13-12.md`.
+
 ## Decisioni prese da Claude il 13/12 (da confermare in review)
 - Sosta vale +5 (come il bangla della v1); niente birre né contatori.
 - Niente permesso posizione "Sempre": gli automatici premium sono notifiche ripetute da toccare.

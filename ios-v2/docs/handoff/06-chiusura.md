@@ -1,3 +1,5 @@
+> **Aggiornato il 13/12 dopo il QA:** niente più "Siete arrivati?" né Riapri 10 s. Si tiene premuto 3 s e si va dritti alla rivelazione. Mappa finale rifatta in stile gioco. Dettagli in [08-qa-13-12.md](08-qa-13-12.md).
+
 # 6 · Chiusura e rivelazione
 
 ## Cosa c'è

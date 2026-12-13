@@ -1,3 +1,5 @@
+> **Aggiornato il 13/12 dopo il QA:** voto rifatto a cerchi grandi, "Minimarket" diventa "Market", foto ridotta in sottofondo. Dettagli in [08-qa-13-12.md](08-qa-13-12.md).
+
 # 4 · Sosta
 
 ## Cosa c'è

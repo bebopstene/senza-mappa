@@ -139,7 +139,7 @@ struct BozzaGiro {
 
 /// Categorie fisse della sosta, più "Altro".
 enum CategoriaSosta: String, CaseIterable, Identifiable {
-    case minimarket = "Minimarket"
+    case market = "Market"
     case bar = "Bar"
     case pub = "Pub"
     case gelato = "Gelato"
@@ -147,4 +147,9 @@ enum CategoriaSosta: String, CaseIterable, Identifiable {
     case parco = "Parco"
     case altro = "Altro"
     var id: String { rawValue }
+
+    /// Legge anche i nomi vecchi già salvati ("Minimarket" → Market).
+    init?(salvata: String) {
+        if salvata == "Minimarket" { self = .market } else { self.init(rawValue: salvata) }
+    }
 }

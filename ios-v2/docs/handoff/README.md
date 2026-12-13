@@ -25,3 +25,5 @@ Le checklist di QA di ogni flusso sono in fondo ai singoli documenti.
 ## Stato della compilazione
 
 13/12: build di controllo sul Mac di Stefano (Xcode 27.2, iPhone, senza firma) al commit 4dd45fe: BUILD SUCCEEDED al primo colpo, zero errori e zero warning nel codice Swift.
+
+13/12 pomeriggio: correzioni del QA (commit 70b5348) compilate sul Mac dopo un solo ritocco (`annotationTitles` spostato sui segnaposto, commit b079fe0): BUILD SUCCEEDED, zero warning Swift.

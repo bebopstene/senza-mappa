@@ -2,13 +2,20 @@
 
 Ogni thread parte da qui e lo aggiorna a fine sessione. Regole e stack: `CLAUDE.md`. Requisiti v1: `docs/PRD.md`.
 
-## Stato attuale (13/12/2026)
+## Stato attuale (14/12/2026)
 - Fase in corso: **codice della v2 come app iPhone nativa in SwiftUI** (cartella `ios-v2/`, istruzioni in `ios-v2/README.md`). Tutti i flussi principali sono in codice: onboarding, avvio, camminata alla cieca, checkpoint, sosta, passante, Mi sono perso (mappa 30 s, indizi, difficoltà), nebbia, chiusura, rivelazione con carta e premiazione, archivio, I Posti, foglio premium.
 - Handoff per flusso e piano di QA unico: `ios-v2/docs/handoff/README.md`. Stefano fa una sola review e QA sul telefono.
 - Build sul Mac di Stefano al 13/12 (commit 4dd45fe): passa senza errori né warning.
-- Prossimo passo: QA di Stefano sul suo iPhone (signing sistemato il 13/12 scegliendo il Team in Xcode), poi TestFlight.
+- Prossimo passo: secondo QA di Stefano sul suo iPhone (correzioni in `ios-v2/docs/handoff/08-qa-13-12.md`), poi TestFlight. Check roadmap del 14/12 qui sotto.
 - v1 (PWA + app iOS privata con Capacitor) completa e invariata: ultimi rilasci Live Activity, comandi Siri, import/export camminate.
 - Si progetta la **v2**: app nativa pubblica su App Store, nuova versione e non aggiornamento della v1. **Stack scelto da Stefano l'11/12: SwiftUI nativo** (non più base Capacitor). Bundle ID `it.senzamappa.v2`, iOS 17+, SwiftData, nessuna dipendenza.
+
+## Check roadmap vs codice (14/12/2026)
+Lettura di `_CONTEXT.md`, PRD e `ios-v2/` (circa 5.000 righe Swift), nessun codice cambiato.
+- **Fatto**: tutti i flussi v2 decisi il 07/12 (onboarding, avvio con "Con chi vai?" e 3 amici gratis, arrivo obbligatorio, camminata alla cieca, checkpoint con 200 m/timbro/Annulla/sospeso, promemoria e automatici via notifica, sosta con categorie/voto/foto, passante 0 punti, Mi sono perso con 112 e indizi, nebbia del giro, chiusura con pressione 3 s, rivelazione con mappa stile gioco e percorso ottimale, carta condivisibile, archivio, I posti). Primo QA fatto e corretto, build pulita.
+- **Parziale (finto o provvisorio)**: login (salva solo il metodo), premium (interruttore "Prova premium", niente StoreKit), personaggi disegnati in codice e icona provvisoria, indizi a regole senza AI, squadra solo locale per un giro.
+- **Manca**: backend Supabase + Sign in with Apple + cancellazione account; StoreKit e prezzo; fog of war totale (Italia/mondo); squadre persistenti e tra account, più segnatori (R14); badge, achievement, statistiche; export della foto sosta come selfie con watermark; link condivisibile; sfida tra squadre (non core); Live Activity e Siri della v1; test unitari della v2 (c'erano in v1); privacy manifest, testi App Store, illustrazioni vere.
+- **Proposta di ordine**: 1) secondo QA sul telefono delle correzioni 08; 2) test di `Punteggio.swift` e del salvataggio; 3) TestFlight interno solo locale (già usabile senza backend); 4) decidere se il primo rilascio pubblico è "solo locale, premium dopo" o aspetta backend+StoreKit; 5) illustrazioni e icona; 6) backend e premium vero.
 
 ## Decisioni v2 (04/12/2026)
 - Freemium. Free: camminate "spot" illimitate, salvano immagine e percorso, senza team. Premium: fog of war totale (Italia/mondo), team persistenti, più team tra account, badge e achievement, statistiche. Prezzo da definire (idea ~2 $/mese).

@@ -52,6 +52,8 @@ Ogni thread parte da qui e lo aggiorna a fine sessione. Regole e stack: `CLAUDE.
 
 - 13/12 pomeriggio: primo QA di Stefano sul telefono. Corretti: mappa finale in stile gioco come la v1; chiusura senza attese (solo pressione lunga 3 s, niente "Siete arrivati?" né Riapri); voto della sosta rifatto; "Minimarket" → "Market"; scatti (grana disegnata a puntini, foto ridotta sul thread principale, rete che ridisegnava); percorso ottimale ora da partenza al punto di chiusura con MKDirections a piedi (prima verso l'arrivo cercato per nome). Dettagli: `ios-v2/docs/handoff/08-qa-13-12.md`.
 
+- 13/12 sera: PR #2 mergiata su main su richiesta di Stefano. Poi aggiunte nella home tre collezioni: tarocchi (22 arcani con traguardi; lista e soglie su Notion, pagina privata "Senza Mappa · Tarocchi collezionabili"), mappa dei posti tracciati, galleria foto con watermark e condivisione. Dettagli: `ios-v2/docs/handoff/09-collezioni.md`.
+
 ## Decisioni prese da Claude il 13/12 (da confermare in review)
 - Sosta vale +5 (come il bangla della v1); niente birre né contatori.
 - Niente permesso posizione "Sempre": gli automatici premium sono notifiche ripetute da toccare.

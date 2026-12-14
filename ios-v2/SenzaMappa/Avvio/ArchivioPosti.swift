@@ -1,3 +1,4 @@
+import MapKit
 import SwiftData
 import SwiftUI
 
@@ -68,6 +69,7 @@ struct ArchivioSheet: View {
 /// I posti: dove vi siete fermati e quelli da provare. Niente mappa qui (si vede solo a giro chiuso).
 struct PostiSheet: View {
     @Query(sort: \Posto.primaVolta, order: .reverse) private var posti: [Posto]
+    @Query(filter: #Predicate<Camminata> { $0.chiusa == nil }) private var aperte: [Camminata]
     @Environment(\.modelContext) private var db
     @Environment(\.dismiss) private var dismiss
     @EnvironmentObject private var posizione: Posizione
@@ -87,6 +89,23 @@ struct PostiSheet: View {
                     Button("Chiudi") { dismiss() }.buttonStyle(TextLinkStyle())
                 }
                 Titolo("Dove vi\nsiete fermati", size: 46)
+
+                // Regola R4: durante un giro aperto niente mappa, nemmeno qui.
+                if !aperte.isEmpty {
+                    Paragrafo("C'è un giro aperto: la mappa dei posti torna quando lo chiudi.", size: 16)
+                        .padding(16)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(RoundedRectangle(cornerRadius: 22).fill(Palette.crema))
+                } else if !posti.isEmpty {
+                    MappaPosti(posti: posti)
+                        .frame(height: 300)
+                        .clipShape(RoundedRectangle(cornerRadius: 28))
+                        .overlay(RoundedRectangle(cornerRadius: 28).strokeBorder(Palette.inchiostro, lineWidth: 3))
+                    HStack(spacing: 14) {
+                        PallinoLegenda(colore: Palette.corallo, testo: "Visti")
+                        PallinoLegenda(colore: .white, testo: "Da provare", tratteggio: true)
+                    }
+                }
 
                 Occhiello("Da provare")
                 HStack(spacing: 8) {
@@ -151,5 +170,72 @@ struct PostiSheet: View {
         db.insert(p)
         try? db.save()
         nuovo = ""
+    }
+}
+
+
+/// Tutti i posti sulla mappa: visti con il numero di visite, da provare tratteggiati.
+struct MappaPosti: View {
+    let posti: [Posto]
+
+    var body: some View {
+        Map(initialPosition: .automatic) {
+            ForEach(posti) { p in
+                Annotation("", coordinate: CLLocationCoordinate2D(latitude: p.lat, longitude: p.lon), anchor: .center) {
+                    PinPosto(posto: p)
+                }
+                .annotationTitles(.hidden)
+            }
+        }
+        .mapStyle(.standard(elevation: .flat, emphasis: .muted, pointsOfInterest: .excludingAll, showsTraffic: false))
+    }
+}
+
+struct PinPosto: View {
+    let posto: Posto
+
+    var body: some View {
+        let visto = posto.visite > 0
+        VStack(spacing: 3) {
+            ZStack {
+                Circle().fill(visto ? Palette.corallo : .white)
+                if visto {
+                    Circle().strokeBorder(Palette.inchiostro, lineWidth: 3)
+                    Text("\(posto.visite)").font(Rubik.black.size(15))
+                } else {
+                    Circle().strokeBorder(Palette.inchiostro, style: StrokeStyle(lineWidth: 3, dash: [4, 3]))
+                    Image(systemName: "star.fill").font(.system(size: 12, weight: .bold))
+                }
+            }
+            .foregroundStyle(Palette.inchiostro)
+            .frame(width: 32, height: 32)
+            .padding(3)
+            .background(Circle().fill(.white))
+            Text(posto.nome)
+                .font(Rubik.bold.size(12))
+                .lineLimit(1)
+                .padding(.horizontal, 8).padding(.vertical, 3)
+                .background(Capsule().fill(Palette.crema))
+                .overlay(Capsule().strokeBorder(Palette.inchiostro, lineWidth: 1.5))
+                .foregroundStyle(Palette.inchiostro)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(visto ? "\(posto.nome), visto \(posto.visite) volte" : "\(posto.nome), da provare")
+    }
+}
+
+struct PallinoLegenda: View {
+    let colore: Color
+    let testo: String
+    var tratteggio = false
+
+    var body: some View {
+        HStack(spacing: 6) {
+            Circle().fill(colore)
+                .overlay(Circle().strokeBorder(Palette.inchiostro,
+                                               style: StrokeStyle(lineWidth: 2, dash: tratteggio ? [3, 2] : [])))
+                .frame(width: 16, height: 16)
+            Text(testo).font(Rubik.bold.size(15))
+        }
     }
 }

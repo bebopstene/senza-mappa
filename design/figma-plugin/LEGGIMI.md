@@ -15,4 +15,6 @@ Serve perché il collegamento MCP di Figma sul piano Starter si ferma a 20 chiam
 - Flussi: crea 3 · Camminata, 4 · Sosta, 5 · Mi sono perso, 6 · Chiusura e rivelazione, 7 · Collezioni, sotto le sezioni 1–2, con frecce, link del prototipo e note di handoff.
 - Mappa e handoff: mappa di tutti i flussi, regole e domande aperte.
 
-Si può rilanciare: cancella e rifà solo le sezioni 3–7 e la mappa dei flussi. Le sezioni 1–2 restano.
+Si può rilanciare: rifà solo le sezioni 3–7 che sono incomplete, nel punto dove le hai spostate, e aggiorna la mappa dei flussi. Le sezioni complete e le 1–2 non le tocca.
+
+17/12: corretto l'errore del primo lancio ("object is not extensible": il plugin attaccava dati ai nodi Figma, che nei plugin veri non si può).

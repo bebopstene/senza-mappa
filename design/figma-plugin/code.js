@@ -1,6 +1,6 @@
 // Senza Mappa · costruttore dei flussi v2 (plugin di sviluppo, si lancia una volta)
 // Scritto da Claude il 13/12/2026 a partire dal codice SwiftUI in ios-v2/.
-// Rilanciarlo è sicuro: cancella e ricostruisce solo le sezioni 3-7 e la pagina "Mappa e handoff".
+// Rilanciarlo è sicuro: rifà solo le sezioni 3-7 incomplete (dove le hai messe) e la pagina "Mappa e handoff".
 
 const VID={corallo:"VariableID:3:7",lilla:"VariableID:3:8",senape:"VariableID:3:9",rosa:"VariableID:3:10",acido:"VariableID:3:11",blu:"VariableID:3:12",verde:"VariableID:3:13",crema:"VariableID:3:14",inchiostro:"VariableID:3:15",viola:"VariableID:3:16",grigio:"VariableID:3:17",bianco:"VariableID:3:18"};
 const HX={corallo:"FF6B57",lilla:"B79CF2",senape:"E0B422",rosa:"F78FB3",acido:"C6F432",blu:"2F4FE0",verde:"1A6B3C",crema:"F4ECDD",inchiostro:"141414",viola:"8E6CF5",grigio:"5E5A52",bianco:"FFFFFF"};
@@ -10,6 +10,8 @@ const GRAIN="9fac34d01483ca77a43714b39cd77e3768f3f21c";
 const rgb=h=>({r:parseInt(h.slice(0,2),16)/255,g:parseInt(h.slice(2,4),16)/255,b:parseInt(h.slice(4,6),16)/255});
 const V={}, K={}, IC={};
 const STYLED=[]; let STYLES={};
+// i nodi Figma non accettano proprietà nuove: i riferimenti extra stanno qui
+const EX=new Map(); const ex=n=>{ let o=EX.get(n.id); if(!o){ o={}; EX.set(n.id,o);} return o; };
 let solid=(k,op)=>{const p={type:'SOLID',color:rgb(HX[k])}; if(op!=null) p.opacity=op; return p;};
 
 async function initLib(){
@@ -89,7 +91,7 @@ const sheet=(parent,name,bg,{grain=false,spacing=14,x=0,y=0,h=852,ink='inchiostr
   f.layoutMode="VERTICAL"; f.primaryAxisSizingMode="FIXED"; f.counterAxisSizingMode="FIXED"; f.itemSpacing=spacing; f.paddingLeft=f.paddingRight=22; f.paddingTop=22; f.paddingBottom=42; f.counterAxisAlignItems="CENTER";
   const g=rect(36,5,ink,{r:3,op:0.25}); at(f,g,178.5,7);
   const hi=K.home.createInstance(); f.appendChild(hi); hi.layoutPositioning="ABSOLUTE"; hi.x=0; hi.y=h-58-34; recolor(hi,ink);
-  f.outer=o; return f;};
+  ex(f).outer=o; return f;};
 const dim=(f,op=0.55)=>{const r=rect(393,f.height,'inchiostro',{op}); r.name="velo"; at(f,r,0,0); return r;};
 
 const arrow=async(sec,a,b,label,{via,lift=70,dx1=0,dx2=0}={})=>{const v=figma.createVector(); sec.appendChild(v); let pts;
@@ -173,7 +175,7 @@ function giro(sec,name,x,y,{punti=12,segnati=5,ora="0:42:17",modo="promemoria",a
   const r=AL("HORIZONTAL",{name:"passante e chiudi",itemSpacing:10,paddingTop:18}); add(f,r);
   const pa=pill("Passante"); r.appendChild(pa); pa.layoutSizingHorizontal="FILL";
   const ch=pill("Chiudi",{fill:null}); ch.strokes=[solid('inchiostro')]; ch.strokeWeight=3; r.appendChild(ch); ch.layoutSizingHorizontal="FILL";
-  f.parti={menu,cp,so,pa,ch}; return f;}
+  ex(f).parti={menu,cp,so,pa,ch}; return f;}
 function cartaCentrale(f,{top=220,name="pannello"}={}){ const c=AL("VERTICAL",{name,itemSpacing:14,paddingTop:24,paddingBottom:24,paddingLeft:24,paddingRight:24,counterAxisAlignItems:"CENTER"}); c.cornerRadius=32; c.fills=[solid('crema')]; at(f,c,22,top); c.resize(349,100); c.primaryAxisSizingMode="AUTO"; c.counterAxisSizingMode="FIXED"; return c;}
 function spinner(){ const g=box(44,44,"attesa"); const a=circle(40,null,{stroke:'inchiostro',sw:5}); a.opacity=0.2; at(g,a,2,2); const b=figma.createEllipse(); b.resize(40,40); b.fills=[]; b.strokes=[solid('inchiostro')]; b.strokeWeight=5; b.arcData={startingAngle:-1.57,endingAngle:0.6,innerRadius:0}; at(g,b,2,2); return g; }
 function conTimbro(sec,name,x,y,titolo,sotto,fill,barra,az="Annulla",s="5 s"){
@@ -224,16 +226,16 @@ async function sezioneCamminata(flussi,Y0){
   // frecce
   await arrow(sec,g,c1,"Checkpoint"); await arrow(sec,c1,t1,"Posizione ok");
   await arrow(sec,c1,c2,"Precisione > 50 m",{via:"down"}); await arrow(sec,t1,t2,"Meno di 200 m",{via:"down"}); await arrow(sec,t2,t3,"Senza GPS");
-  await arrow(sec,g,m.outer,"Menu",{via:"over",lift:60,dx1:-60}); await arrow(sec,m.outer,sq.outer,"Squadra"); await arrow(sec,m.outer,re.outer,"Regole",{via:"over",lift:60,dx1:60});
-  await arrow(sec,g,pa.outer,"Passante",{via:"over",lift:150,dx1:60}); await arrow(sec,pa.outer,t4,"Io / un amico",{via:"down"});
-  await nav(g.parti.cp,c1); await nav(g.parti.menu,m.outer); await nav(g.parti.pa,pa.outer); await nav(rSq,sq.outer); await nav(rRe,re.outer); await nav(pIo,t4);
+  await arrow(sec,g,ex(m).outer,"Menu",{via:"over",lift:60,dx1:-60}); await arrow(sec,ex(m).outer,ex(sq).outer,"Squadra"); await arrow(sec,ex(m).outer,ex(re).outer,"Regole",{via:"over",lift:60,dx1:60});
+  await arrow(sec,g,ex(pa).outer,"Passante",{via:"over",lift:150,dx1:60}); await arrow(sec,ex(pa).outer,t4,"Io / un amico",{via:"down"});
+  await nav(ex(g).parti.cp,c1); await nav(ex(g).parti.menu,ex(m).outer); await nav(ex(g).parti.pa,ex(pa).outer); await nav(rSq,ex(sq).outer); await nav(rRe,ex(re).outer); await nav(pIo,t4);
   etichetta(sec,"3.4 e 3.6 scorrono: il foglio è più alto dello schermo.",X(3),Y+1010+20,393);
   nota(sec,X(3),Y2+300,"Camminata e checkpoint",[
    "# Cosa c'è","Schermo acido con timer che non si ferma, punti, banda bendata. Checkpoint (96 pt), Sosta corallo, Passante e Chiudi lontani in basso.","Ogni punto si salva su disco prima del timbro. Timbro inclinato + barra “Annulla” con 5 secondi visibili.","Stati: cerco la posizione (max 10 s), posizione incerta (oltre 50 m: Riprova, dopo 2 tentativi anche “Salva e riprova dopo”), troppo vicino (meno di 200 m: 0 punti), in sospeso (senza GPS: si ritenta al ritorno nell'app).","Menu in un foglio: mi sono perso, nebbia (Pro), squadra, checkpoint modificabili a metà giro, schermo acceso, annulla ultimo punto, regole.",
    "# Regole","Niente mappe, coordinate o direzioni durante il giro (R4). La posizione si legge solo al tap.","Checkpoint +2, sosta +5, 3 punti/km, passante 0, indizio −5, mappa −15. Il punteggio si ricalcola, non si salva.",
    "# Aperto","Automatici: notifiche ripetute da toccare, niente permesso “Sempre” (deciso da Claude, da confermare)."],1000);
   sec.resizeWithoutConstraints(X(6)+393+100, Y2+852+200);
-  return {sec, giro:g, chiudi:g.parti.ch, sosta:g.parti.so, menuPerso:m.findOne(x=>x.name==="Riga · Mi sono perso"), menuNebbia:m.findOne(x=>x.name==="Riga · Mappa nella nebbia")};
+  return {sec, giro:g, chiudi:ex(g).parti.ch, sosta:ex(g).parti.so, menuPerso:m.findOne(x=>x.name==="Riga · Mi sono perso"), menuNebbia:m.findOne(x=>x.name==="Riga · Mappa nella nebbia")};
 }
 // ---------- 4 · Sosta ----------
 function sostaFoglio(sec,name,x,y,{rete=true}={}){
@@ -256,7 +258,7 @@ function sostaFoglio(sec,name,x,y,{rete=true}={}){
   add(f,O("Una foto? · facoltativa"));
   const fr=AL("HORIZONTAL",{itemSpacing:8}); add(f,fr); const s1=pill("Scatta",{fill:'lilla'}); fr.appendChild(s1); s1.layoutSizingHorizontal="FILL"; const s2=pill("Dalla galleria",{fill:'bianco'}); fr.appendChild(s2); s2.layoutSizingHorizontal="FILL";
   const ok=add(f,btn("Segna la sosta")); f.appendChild(link("Lascia stare"));
-  f.ok=ok; return f;}
+  ex(f).ok=ok; return f;}
 async function sezioneSosta(flussi,Y0,G){
   const sec=section("4 · Sosta",0,Y0); flussi.appendChild(sec);
   sectionTitle(sec,"4","Sosta","Tutto in un foglio: categoria, nome del posto (proposte vicine o scritto a mano), voto e foto facoltativi. Niente contatori di birre, niente punti sul consumo. Codice: Walk/SostaSheet.swift");
@@ -265,10 +267,10 @@ async function sezioneSosta(flussi,Y0,G){
   const s=sostaFoglio(sec,"4.1 Sosta",X(1),Y);
   const s2=sostaFoglio(sec,"4.1b Sosta · senza rete",X(2),Y,{rete:false});
   const t=conTimbro(sec,"4.2 Sosta segnata",X(3),Y,"Sosta segnata","Bar · Bar Rattazzo · 4 su 5","corallo","Sosta salvata");
-  await arrow(sec,g,s.outer,"Sosta"); await arrow(sec,s2.outer,t,"Segna la sosta"); 
-  await arrow(sec,s.outer,t,"Segna la sosta",{via:"under",lift:120});
+  await arrow(sec,g,ex(s).outer,"Sosta"); await arrow(sec,ex(s2).outer,t,"Segna la sosta"); 
+  await arrow(sec,ex(s).outer,t,"Segna la sosta",{via:"under",lift:120});
   etichetta(sec,"Senza rete le proposte vicine non arrivano: si scrive il nome.",X(2),Y+1290+20,393);
-  await nav(g.parti.so,s.outer); await nav(s.ok,t); await nav(s2.ok,t);
+  await nav(ex(g).parti.so,ex(s).outer); await nav(ex(s).ok,t); await nav(ex(s2).ok,t);
   nota(sec,X(4),Y,"Sosta",[
    "# Cosa c'è","Un solo foglio crema: categorie fisse + Altro (Market, Bar, Pub, Gelato, Forno, Parco, Altro), proposte dei posti vicini, nome a mano, voto da 1 a 5, foto da fotocamera o galleria.","Il posto si riconosce entro 40 m da uno già visto e finisce nella collezione Posti.","Dopo il salvataggio: timbro corallo con categoria, nome e voto, e Annulla 5 s.",
    "# Regole","La sosta vale +5. Birre e contatori di consumo non esistono (linea guida Apple 1.4.3).","Il punto si scrive su disco prima del timbro (R6).",
@@ -367,7 +369,7 @@ async function sezioneChiusura(flussi,Y0,G){
   // 6.2 attesa
   const att=(name,x,y,online)=>{ const f=screen(sec,name,'blu',{ink:'crema',spacing:16,x,y}); spacer(f); f.appendChild(stella("Fine!",'acido',200,-8,52)); add(f,T("Ecco dove\nsiete stati",50,{align:'CENTER',color:'crema'}));
     add(f,P(online?"Il vostro giro e quello più corto, uno sopra l'altro.":"Niente rete: punti e statistiche subito. Il percorso a piedi lo calcoliamo quando torna.",{size:18,align:'CENTER',color:'crema'})); spacer(f);
-    const b=add(f,btn("Rivela",{fill:'acido',ink:'inchiostro',h:80,fs:30})); let l=null; if(!online){ l=link("Vedi il riepilogo",'crema'); f.appendChild(l);} f.rivela=b; f.vedi=l; return f; };
+    const b=add(f,btn("Rivela",{fill:'acido',ink:'inchiostro',h:80,fs:30})); let l=null; if(!online){ l=link("Vedi il riepilogo",'crema'); f.appendChild(l);} ex(f).rivela=b; ex(f).vedi=l; return f; };
   const b=att("6.2 Ecco dove siete stati",X(2),Y,true);
   const b2=att("6.2b Senza rete",X(2),Y2,false);
   // 6.3 mappa del giro
@@ -388,7 +390,7 @@ async function sezioneChiusura(flussi,Y0,G){
     const leg=(col,t,dash)=>{const h=AL("HORIZONTAL",{itemSpacing:6,counterAxisAlignItems:"CENTER"}); const s=box(26,8,"segno"); polyline(s,[[2,4],[24,4]],{color:col,w:6,dash:dash?[6,5]:null}); h.appendChild(s); h.appendChild(txt(t,{font:"Bold",size:14})); return h;};
     lr.appendChild(leg('corallo',"Il vostro giro")); lr.appendChild(leg('blu',"Il più corto",true));
     lg.appendChild(txt("+2,1 km rispetto alla strada più corta",{font:"Bold",size:14}));
-    const rb=btn("Riepilogo"); at(mp,rb,22,852-42-68); mp.riep=rb;
+    const rb=btn("Riepilogo"); at(mp,rb,22,852-42-68); ex(mp).riep=rb;
     const hi=K.home.createInstance(); at(mp,hi,0,818); }
   // 6.4 riepilogo
   const r=screen(sec,"6.4 Riepilogo",'acido',{spacing:14,x:X(4),y:Y,h:1290,top:62});
@@ -415,10 +417,10 @@ async function sezioneChiusura(flussi,Y0,G){
   topRow(vi,"Premiazione","Chiudi"); spacer(vi); vi.appendChild(stella("Vince",'acido',150,-10,36)); add(vi,T("Marco chiede\nla strada · 15:42",36,{align:'CENTER'})); add(vi,P("2 voti su 3.",{size:18,align:'CENTER'})); spacer(vi); add(vi,btn("Fatto"));
   // frecce e link
   await arrow(sec,g0,a,"Chiudi"); await arrow(sec,a,b,"3 s premuto"); await arrow(sec,b,mp,"Rivela"); await arrow(sec,mp,r,"Riepilogo");
-  await arrow(sec,r,cs.outer,"La vostra carta"); await arrow(sec,cs.outer,pz.outer,"Premiazione",{via:"over",lift:70}); await arrow(sec,pz.outer,vi.outer,"Ultimo voto",{via:"down"});
+  await arrow(sec,r,ex(cs).outer,"La vostra carta"); await arrow(sec,ex(cs).outer,ex(pz).outer,"Premiazione",{via:"over",lift:70}); await arrow(sec,ex(pz).outer,ex(vi).outer,"Ultimo voto",{via:"down"});
   await arrow(sec,b,b2,"Senza rete",{via:"down"}); await arrow(sec,b2,r,"Vedi il riepilogo",{via:"under",lift:80});
-  await nav(g0.parti.ch,a); await nav(a.findOne(x=>x.name==="Tieni premuto (a metà)"),b); await nav(b.rivela,mp); await nav(b2.vedi,r); await nav(b2.rivela,mp); await nav(mp.riep,r);
-  await nav(bCarta,cs.outer); await nav(bGuarda,mp); await nav(bPrem,pz.outer); await nav(passa,vi.outer);
+  await nav(ex(g0).parti.ch,a); await nav(a.findOne(x=>x.name==="Tieni premuto (a metà)"),b); await nav(ex(b).rivela,mp); await nav(ex(b2).vedi,r); await nav(ex(b2).rivela,mp); await nav(ex(mp).riep,r);
+  await nav(bCarta,ex(cs).outer); await nav(bGuarda,mp); await nav(bPrem,ex(pz).outer); await nav(passa,ex(vi).outer);
   etichetta(sec,"6.4 scorre: alto 1290.",X(4),Y+1290+20);
   nota(sec,X(0),Y2,"Chiusura e rivelazione",[
    "# Cosa c'è","Chiudere: tieni premuto 3 s, lasci e non succede niente. Il punto d'arrivo si salva su disco prima della rivelazione.","Rivela: prima volta in cui si vede una mappa. Il vostro giro in corallo con bordo nero, la strada più corta in blu tratteggiata. Segnaposto partenza, arrivo, soste, indizi e “PERSI” dove si è guardata la mappa.","Riepilogo: le righe a 0 si nascondono. Il punteggio si ricalcola sempre.","Carta del giro: arcano pescato a caso ma fisso per quel giro (8 arcani). Si gira con una molla e si condivide come immagine.","Premiazione (premium): si passa il telefono, ognuno vota il momento migliore.",
@@ -510,13 +512,13 @@ async function sezioneHome(flussi,Y0){
   add(pf,O("Profilo",{align:'CENTER'})); pf.appendChild(arc('cappuccio','tondi',{w:130})); add(pf,T("Ciao,\nviandante",44,{align:'CENTER'})); add(pf,P("Accesso con Apple (di prova, solo su questo telefono).",{align:'CENTER'}));
   spacer(pf); add(pf,btn("Esci e rifai l'onboarding",{stile:'Contorno',fs:18,upper:false})); add(pf,btn("Chiudi"));
   // frecce dalla Home e link
-  const dest=[["Tarocchi",ta.outer],["Posti",po.outer],["Foto",fo.outer],["Archivio",ar.outer],["Premium",pr.outer]];
+  const dest=[["Tarocchi",ex(ta).outer],["Posti",ex(po).outer],["Foto",ex(fo).outer],["Archivio",ex(ar).outer],["Premium",ex(pr).outer]];
   let i=0; for (const [l,d] of dest){ await arrow(sec,h0,d,l,{via:"over",lift:40+i*45,dx1:-150+i*60}); await nav(tocco(h0,l),d); i++; }
-  await arrow(sec,h0,pf.outer,"Profilo",{via:"over",lift:40+5*45,dx1:160});
-  { const pers=h0.findOne(n=>n.type==="INSTANCE"&&/persona|profilo/i.test(n.name)); await nav(pers,pf.outer); }
-  await arrow(sec,ta.outer,d1.outer,"Carta presa",{via:"down"}); await arrow(sec,d1.outer,d2.outer,"Carta coperta",{via:"down"});
-  await arrow(sec,po.outer,po2.outer,"Con un giro aperto",{via:"down"}); await arrow(sec,fo.outer,fd.outer,"Tocca una foto",{via:"down"});
-  await nav(primo,d1.outer); await nav(carte[4],d2.outer); await nav(f1,fd.outer);
+  await arrow(sec,h0,ex(pf).outer,"Profilo",{via:"over",lift:40+5*45,dx1:160});
+  { const pers=h0.findOne(n=>n.type==="INSTANCE"&&/persona|profilo/i.test(n.name)); await nav(pers,ex(pf).outer); }
+  await arrow(sec,ex(ta).outer,ex(d1).outer,"Carta presa",{via:"down"}); await arrow(sec,ex(d1).outer,ex(d2).outer,"Carta coperta",{via:"down"});
+  await arrow(sec,ex(po).outer,ex(po2).outer,"Con un giro aperto",{via:"down"}); await arrow(sec,ex(fo).outer,ex(fd).outer,"Tocca una foto",{via:"down"});
+  await nav(primo,ex(d1).outer); await nav(carte[4],ex(d2).outer); await nav(f1,ex(fd).outer);
   etichetta(sec,"7.1, 7.3 e 7.7 scorrono.",X(4),Y+852+30);
   nota(sec,X(4),Y2,"Collezioni, archivio, profilo e premium",[
    "# Cosa c'è","Home: tre tessere (Tarocchi, Posti, Foto) e due pillole (Archivio, Premium). Il cerchio in alto apre il profilo.","Tarocchi: 22 carte, ognuna con un traguardo. Si ricalcolano dai giri come il punteggio, niente da salvare. Coperte: dorso nero col punto di domanda, barra e conteggio.","Posti: mappa dei bangla e dei bagni visti, “da provare” aggiunti a mano (si cercano con Apple Maps). Con un giro aperto la mappa sparisce (R4).","Foto: le foto delle soste; condivise con il bollo SENZA MAPPA, posto, data e il Viandante bendato.","Archivio: giri chiusi, si cancellano con un tocco lungo e conferma.","Premium: tabella Free/Premium, abbonamento ancora spento, interruttore “Prova premium” solo per i test.",
@@ -544,44 +546,50 @@ async function paginaMappa(pag,flussi){
 }
 
 // ---------- main ----------
+// Rifà solo le sezioni 3-7 incomplete (manca l'ultimo schermo), nello stesso punto in cui le hai messe.
+const ULTIMO={"3":"3.7b Passante salvato","4":"4.2 Sosta segnata","5":"5.13 Tutto nebbia","6":"6.7 Vince","7":"7.8 Profilo"};
+const COSTR={"3":(f,y)=>sezioneCamminata(f,y),"4":(f,y)=>sezioneSosta(f,y),"5":(f,y)=>sezionePerso(f,y),"6":(f,y)=>sezioneChiusura(f,y),"7":(f,y)=>sezioneHome(f,y)};
+const sezioni=flussi=>flussi.children.filter(x=>x.type==="SECTION");
+const trova=(flussi,n)=>sezioni(flussi).find(x=>x.name.startsWith(n+" · "));
+const nodo=(flussi,nome)=>{ for (const s of sezioni(flussi)){ const f=s.findOne(x=>x.name===nome); if(f) return f; } return null; };
+const sovrapposte=(a,b)=>a!==b&&a.x<b.x+b.width&&b.x<a.x+a.width&&a.y<b.y+b.height&&b.y<a.y+a.height;
 async function main(){
-  const errori=[];
+  const errori=[], rifatte=[];
   const passo=async(nome,fn)=>{ try{ return await fn(); }catch(e){ errori.push(nome+": "+(e&&e.message||e)); console.error(nome,e); return null; } };
-  figma.notify("Senza Mappa: costruisco i flussi, ci vuole un minuto…",{timeout:60000});
+  figma.notify("Senza Mappa: controllo e completo i flussi…",{timeout:60000});
   await figma.loadAllPagesAsync();
   const flussi=await figma.getNodeByIdAsync("0:1"), fond=await figma.getNodeByIdAsync("3:4"), mappaPag=await figma.getNodeByIdAsync("3:5");
   if(!flussi||!fond||!mappaPag) throw new Error("Non trovo le pagine Flussi / Fondamenta / Mappa e handoff: il plugin va lanciato sul file Senza Mappa.");
   await figma.setCurrentPageAsync(flussi);
   await initLib();
   await passo("icone",()=>iconeExtra(fond));
-  await passo("correzioni",()=>correzioni(flussi));
-  // via le sezioni 3-7 di un lancio precedente
-  for (const s of flussi.children.filter(x=>x.type==="SECTION"&&/^[3-7] · /.test(x.name))) s.remove();
-  let Y=Math.max(...flussi.children.filter(x=>x.type==="SECTION").map(s=>s.y+s.height))+200;
-  const dopo=s=>{ if(s&&s.sec) Y=s.sec.y+s.sec.height+200; };
-  const S3=await passo("3 · Camminata",()=>sezioneCamminata(flussi,Y)); dopo(S3);
-  const S4=await passo("4 · Sosta",()=>sezioneSosta(flussi,Y,S3)); dopo(S4);
-  const S5=await passo("5 · Mi sono perso",()=>sezionePerso(flussi,Y)); dopo(S5);
-  const S6=await passo("6 · Chiusura",()=>sezioneChiusura(flussi,Y,S3)); dopo(S6);
-  const S7=await passo("7 · Collezioni",()=>sezioneHome(flussi,Y)); dopo(S7);
-  // collegamenti tra sezioni
+  for (const n of ["3","4","5","6","7"]){
+    const old=trova(flussi,n);
+    if(old&&old.findOne(x=>x.name===ULTIMO[n])) continue;
+    const fondo=Math.max(...sezioni(flussi).map(s=>s.y+s.height))+200;
+    const X0=old?old.x:0, Y0=old?old.y:fondo; if(old) old.remove();
+    const R=await passo(n+" · sezione",()=>COSTR[n](flussi,0));
+    if(!R) continue; R.sec.x=X0; R.sec.y=Y0; rifatte.push(n);
+    // se ora è più grande e copre un'altra sezione, la sposto sotto
+    let giri=0; while(giri++<20){ const altra=sezioni(flussi).find(s=>sovrapposte(R.sec,s)); if(!altra) break; R.sec.y=altra.y+altra.height+200; }
+  }
   await passo("collegamenti",async()=>{
-    const andiamo=await figma.getNodeByIdAsync("10:716");
-    if(S3){ await nav(andiamo,S3.giro); if(S5) await nav(S3.menuPerso,S5.scelta); if(S6) await nav(S3.chiudi,S6.primo);
-      if(S4){ const so=S4.sec.findOne(x=>x.name==="4.1 Sosta"); await nav(S3.sosta,so); } }
-    const fsp=flussi.flowStartingPoints.filter(p=>!/^[3-7] · /.test(p.name));
-    const add1=(node,name)=>{ if(node) fsp.push({nodeId:node.id,name}); };
-    if(S3) add1(S3.giro,"3 · Camminata"); if(S4) add1(S4.sec.findOne(x=>x.name==="4.0 Giro in corso"),"4 · Sosta"); if(S5) add1(S5.scelta,"5 · Mi sono perso");
-    if(S6) add1(S6.sec.findOne(x=>x.name==="6.0 Giro in corso"),"6 · Chiusura"); if(S7) add1(S7.home,"7 · Collezioni");
+    const g3=nodo(flussi,"3.1 Giro in corso");
+    await nav(await figma.getNodeByIdAsync("10:716"),g3);
+    if(g3){ const parte=t=>g3.findOne(x=>x.type==="INSTANCE"&&(x.name==="Pillola · "+t||x.name==="Bottone · "+t));
+      await nav(parte("Chiudi"),nodo(flussi,"6.1 Chiudere il giro?")); await nav(parte("Sosta"),nodo(flussi,"4.1 Sosta")); }
+    await nav(nodo(flussi,"Riga · Mi sono perso"),nodo(flussi,"5.1 Mi sono perso"));
+    const fsp=flussi.flowStartingPoints.filter(p=>!/^[3-7] · |^Flow /.test(p.name));
+    for (const [nome,schermo] of [["3 · Camminata","3.1 Giro in corso"],["4 · Sosta","4.0 Giro in corso"],["5 · Mi sono perso","5.1 Mi sono perso"],["6 · Chiusura","6.0 Giro in corso"],["7 · Collezioni","7.0 Home (con giri chiusi)"]]){ const f=nodo(flussi,schermo); if(f&&!fsp.some(p=>p.nodeId===f.id)) fsp.push({nodeId:f.id,name:nome}); }
     flussi.flowStartingPoints=fsp; });
   await passo("pagina Mappa e handoff",()=>paginaMappa(mappaPag,flussi));
-  // stili di testo (va fatto in modo asincrono nei plugin veri)
   for (const [t,id] of STYLED){ try{ if(!t.removed) await t.setTextStyleIdAsync(id); }catch(e){} }
   await figma.setCurrentPageAsync(flussi);
-  const nuove=[S3,S4,S5,S6,S7].filter(Boolean).map(s=>s.sec); if(nuove.length) figma.viewport.scrollAndZoomIntoView(nuove);
-  return errori;
+  const viste=rifatte.map(n=>trova(flussi,n)).filter(Boolean); if(viste.length) figma.viewport.scrollAndZoomIntoView(viste);
+  return {errori,rifatte};
 }
-main().then(err=>{
-  if(err.length){ figma.closePlugin("Fatto, ma con "+err.length+" errori: "+err.join(" | ")); }
-  else figma.closePlugin("Fatto: sezioni 3–7 e mappa dei flussi pronte.");
+main().then(({errori,rifatte})=>{
+  const cosa=rifatte.length?"rifatte le sezioni "+rifatte.join(", "):"tutte le sezioni erano già complete";
+  if(errori.length) figma.closePlugin("Fatto ("+cosa+"), ma con "+errori.length+" errori: "+errori.join(" | "));
+  else figma.closePlugin("Fatto: "+cosa+", mappa dei flussi aggiornata.");
 }).catch(e=>{ figma.closePlugin("Errore: "+(e&&e.message||e)); });

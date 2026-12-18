@@ -54,6 +54,8 @@ Ogni thread parte da qui e lo aggiorna a fine sessione. Regole e stack: `CLAUDE.
 
 - 13/12 sera: PR #2 mergiata su main su richiesta di Stefano. Poi aggiunte nella home tre collezioni: tarocchi (22 arcani con traguardi; lista e soglie su Notion, pagina privata "Senza Mappa · Tarocchi collezionabili"), mappa dei posti tracciati, galleria foto con watermark e condivisione. Dettagli: `ios-v2/docs/handoff/09-collezioni.md`.
 
+- 18/12: esplorazione nuovo onboarding "alla Paper" (paper.design, con i suoi shader). Il file Paper di Stefano è https://app.paper.design/file/01MA57ZQCKG0QHYA2JEP0FN87S/Pa1 (si raggiunge solo dal Mac con l'MCP di Paper e l'app aperta). Il piano gratuito di Paper ha un limite settimanale di chiamate MCP: bloccato il 18/12 fino a circa le 00:30. Intanto 3 direzioni in canvas Claude Design con shader WebGL dal vivo: https://claude.ai/artifact/PGNrqf1cD7rPADTmD1PKyq — A "Nebbia" (rumore fbm che copre e si alza sulla carta del giro), B "Retino" (halftone a due inchiostri, slide come arcani I-III), C "Grana acida" (grain gradient pieno, numeri giganti, il più vicino al Flusso Avvio). Stesso flusso: benvenuto, 3 slide, login con 18+. HTML in project files `paper-onboarding/`. Da fare: Stefano sceglie una direzione, poi portarla in Paper con gli shader nativi (Grain Gradient, Halftone Dots, Neuro Noise/Smoke) dopo lo sblocco.
+
 ## Decisioni prese da Claude il 13/12 (da confermare in review)
 - Sosta vale +5 (come il bangla della v1); niente birre né contatori.
 - Niente permesso posizione "Sempre": gli automatici premium sono notifiche ripetute da toccare.
